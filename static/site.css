@@ -1,19 +1,19 @@
 :root,
 :root[data-theme="light"] {
-  --color-accent: #6d28d9;
+  --color-accent: #1d4ed8;
   --color-accent-contrast: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-accent: #c4b5fd;
-    --color-accent-contrast: #1e1b4b;
+    --color-accent: #93c5fd;
+    --color-accent-contrast: #0b1e3d;
   }
 }
 
 :root[data-theme="dark"] {
-  --color-accent: #c4b5fd;
-  --color-accent-contrast: #1e1b4b;
+  --color-accent: #93c5fd;
+  --color-accent-contrast: #0b1e3d;
 }
 
 #visit-counter {
@@ -63,4 +63,41 @@
 #mac-arch-notice {
   color: var(--color-muted);
   font-size: 0.875rem;
+}
+
+/* 全ページ・全ブロックの幅の上限を単一の値に統一する。 */
+:root {
+  --page-width: 72rem;
+  --site-width: var(--page-width);
+  --wide-width: var(--page-width);
+  --header-width: var(--page-width);
+  --content-width: var(--page-width);
+}
+
+.home-page .landing-content,
+.home-page-wide .landing-content,
+.home-page-wide :is(.landing-block-features, .landing-block-learn, .landing-block-workflow, .landing-block-cta, .landing-block-content),
+.home-page-wide .hero-wide {
+  width: min(100% - var(--wide-gutter), var(--page-width));
+  max-width: var(--page-width);
+}
+
+/* ダウンロードページ: 他のページと同じ幅・左端に揃える。 */
+.downloads-page {
+  width: min(100% - var(--layout-gutter), var(--page-width));
+}
+
+.dl-header,
+.dl-body,
+.dl-edition--no-media {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.dl-edition--no-media {
+  justify-items: start;
+}
+
+.dl-header {
+  text-align: left;
 }
