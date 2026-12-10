@@ -1,0 +1,70 @@
+[[edition]]
+id = "zexium"
+tab_label = "Zexium"
+title = "Zexium"
+description = """
+Zexium が主導する動画編集ソフトです。2026年度一杯迄開発を休止しています。
+
+対応: Windows・macOS・Linux（x86_64 / arm64）
+"""
+
+[[edition.links]]
+label = "最新リリース"
+url = "https://github.com/zexium-org/zexium/releases/latest"
+meta = "GitHub"
+
+[[edition.links]]
+label = "過去のバージョン"
+url = "https://github.com/zexium-org/zexium/releases"
+meta = "GitHub"
+
+[[edition]]
+id = "macutl"
+tab_label = "MacUtl"
+title = "MacUtl"
+description = """
+Ren9618 氏による Zexium のフォークです。Zexium を macOS に移植しつつ、独自のユーザー体験を付加しています。
+"""
+
+[[edition.links]]
+label = "最新リリース"
+url = "https://github.com/Ren9618/MacUtl/releases/latest"
+meta = "GitHub"
+
+[[edition.links]]
+label = "過去のバージョン"
+url = "https://github.com/Ren9618/MacUtl/releases"
+meta = "GitHub"
+
+[[edition]]
+id = "freya-nle"
+tab_label = "Freya NLE"
+title = "Freya NLE"
+description = """
+GT-610 氏による AviQtl のフォークです。Zexium と同じ出発点を共有する姉妹プロジェクトです。
+"""
+
+[[edition.links]]
+label = "最新リリース"
+url = "https://github.com/GT-610/freya-nle/releases/latest"
+meta = "GitHub"
+
+[[edition.links]]
+label = "過去のバージョン"
+url = "https://github.com/GT-610/freya-nle/releases"
+meta = "GitHub"
+
+[[edition]]
+id = "aviqtl"
+tab_label = "AviQtl"
+title = "AviQtl"
+description = """
+Zexium の源流となる旧プロジェクトです。開発終了済で、0.0.95 以降更新されません。
+
+対応: Windows・Linux（x86_64）、macOS（arm64）
+"""
+
+[[edition.links]]
+label = "0.0.95-Unstable"
+url = "https://github.com/zexium-org/zexium/releases/tag/0.0.95-Unstable"
+meta = "GitHub"

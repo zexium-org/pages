@@ -1,0 +1,17 @@
+<svg
+    version="1.1"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    width="720"
+    height="720"
+    viewBox="0,0,720,720"
+><g stroke="none" stroke-miterlimit="10"><path
+            d="M0,720v-720h720v720z"
+            fill="#051020"
+            stroke-width="0"
+        /><path
+            d="M180,180h360l-100,180c0,-44.18277 -35.81722,-80 -80,-80h-180zM540,540h-360l100,-180c0,44.18277 35.81723,80 80,80h180z"
+            fill="#e8ecf3"
+            stroke-width="1"
+        /></g></svg>
+<!--rotationCenter:360:360-->

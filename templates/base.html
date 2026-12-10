@@ -1,0 +1,37 @@
+{% extends "devlab-theme/templates/base.html" %}
+
+{% block head_extra %}
+<meta name="google-site-verification" content="xmXYtl-62Vi0ktTxGecj5qIXhQ81q76_dCKlFycBDEY">
+{% endblock head_extra %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{{ get_url(path='site.css') }}">
+{% endblock extra_styles %}
+
+{% block extra_scripts %}
+{% set site_path = current_path | default(value="") %}
+{% if site_path is starting_with(pat="/about/") %}
+<script defer src="{{ get_url(path='js/commits.js') }}"></script>
+<script defer src="{{ get_url(path='js/counter.js') }}"></script>
+<script defer src="{{ get_url(path='js/madoka-prompt.js') }}"></script>
+{% elif site_path is starting_with(pat="/madoka/") %}
+<script defer src="{{ get_url(path='js/download.js') }}"></script>
+{% endif %}
+{% endblock extra_scripts %}
+
+{% block body_end %}
+{% set site_path = current_path | default(value="") %}
+{% if site_path is starting_with(pat="/about/") %}
+<dialog id="madoka-dialog" class="madoka-dialog" aria-labelledby="madoka-dialog-title">
+  <form method="dialog">
+    <h2 id="madoka-dialog-title">Madoka Launcher のご案内</h2>
+    <p id="madoka-dialog-text"></p>
+    <div class="madoka-dialog-actions">
+      <a class="button button-primary" href="{{ get_url(path='@/madoka/_index.md') }}">Madoka Launcher をダウンロード（推奨）</a>
+      <a id="madoka-dialog-direct" href="{{ get_url(path='@/madoka/_index.md') }}">いいえ、<span id="madoka-dialog-name">ソフトウェア</span>を直接ダウンロードします（非推奨）</a>
+      <button class="button button-secondary" value="cancel">戻る</button>
+    </div>
+  </form>
+</dialog>
+{% endif %}
+{% endblock body_end %}

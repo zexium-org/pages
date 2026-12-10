@@ -1,0 +1,93 @@
++++
+title = "Madoka Launcher"
+template = "landing.html"
+description = "Zexium / YMM4 / AviUtl 専用の、バージョン・プラグイン・インスタンス管理アプリ"
+
+[extra.devlab.home]
+layout = "wide"
+
+[[extra.devlab.home.blocks]]
+type = "hero"
+id = "hero"
+actions = [
+  { label = "Madoka Launcher 最新版をダウンロード", path = "https://github.com/TeamNeoUtl/Madoka-Launcher/releases" },
+  { label = "GitHub", path = "https://github.com/TeamNeoUtl/Madoka-Launcher" },
+]
+
+[[extra.devlab.home.blocks]]
+type = "content"
+id = "direct-download"
+body = """
+<p class="download-platforms">或いは直接ダウンロード:
+<a data-platform="macosArm64" href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">macOS (Apple Silicon)</a> /
+<a data-platform="macosX86" href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">macOS (Intel)</a> /
+<a data-platform="windows" href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">Windows</a> /
+<a data-platform="linux" href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">Linux</a> /
+<a href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">全リリース</a></p>
+<p id="mac-arch-notice" hidden></p>
+"""
+
+[[extra.devlab.home.blocks]]
+type = "features"
+id = "features"
+title = "概要"
+description = "動画編集ソフト本体及び拡張プラグインのダウンロードと整理を簡単に行えます。広告やトラッキング等は一切ありません。"
+items = [
+  { title = "複数のソフト管理", description = "YMM4やAviUtlなどの複数バージョンをまとめて管理。" },
+  { title = "インスタンス管理", description = "複数の実行環境を一箇所で作成、実行、削除。" },
+  { title = "非Windows対応", description = "Windows 以外の環境でも快適に管理ツールを動作。" },
+]
+
+[[extra.devlab.home.blocks]]
+type = "content"
+id = "details"
++++
+
+## 対応ソフト
+
+| ソフト | バージョン管理 | インスタンス管理 | プラグイン管理 |
+| --- | --- | --- | --- |
+| YMM4 | 対応 | 対応 | 対応（[おもちゃ箱参照](https://manjubox.net/ymm4/)） |
+| YMM4 Lite | 対応 | 対応 | 対応（[おもちゃ箱参照](https://manjubox.net/ymm4/)） |
+| ExEdit0 | 対応 | 対応 | 対応（[apm-data参照](https://github.com/team-apm/apm-data)） |
+| ExEdit2 | 対応 | 対応 | 対応（[カタログ参照](https://github.com/Neosku/aviutl2-catalog-data)） |
+| NeoUtl | 対応 | 対応 | 未対応 |
+| Freya NLE | 対応 | 対応 | 未対応 |
+| MacUtl | 対応 | 対応 | 未対応 |
+
+## よくある質問
+
+{% <devlab.details summary="バージョン管理とは"> %}
+動画編集ソフトウェア本体のインストール、更新、削除等を簡単に行えます。
+{% </devlab.details> %}
+
+{% <devlab.details summary="インスタンス管理とは"> %}
+複数の実行環境を一箇所で作成、実行、削除等できます。
+{% </devlab.details> %}
+
+{% <devlab.details summary="プラグイン管理とは"> %}
+プラグインや拡張等のインストール、更新、削除等を簡単に行えます。
+{% </devlab.details> %}
+
+{% <devlab.details summary="Madoka Launcher は公式ですか"> %}
+いいえ。Madoka チームは ゆっくりMovieMaker や AviUtl とは直接関係のない、有志による非営利チームです。
+{% </devlab.details> %}
+
+{% <devlab.details summary="Windows 以外でも AviUtl や YMM4 を動作させられますか"> %}
+Madoka Launcher は現在、Wine 等の互換レイヤーや QEMU 等のエミュレーターによる Windows 以外の OS における Windows 専用のソフトウェアを動作させる機能は搭載しておりません。
+
+NeoUtl は Linux に、Freya NLE は Linux と macOS に、MacUtl は macOS に対応していますから、これらをご活用下さい。
+{% </devlab.details> %}
+
+{% <devlab.details summary="プラグインや本体の更新をどの様に検出しているのですか"> %}
+AviUtl については、既存のプラグインマネージャーと同じリポジトリを参照します。全ての対応ソフトウェアについて Madoka は独自のデータベースを持ちませんから、最新への追従が容易になっています。
+
+| ソフト名 | 参照元 |
+| --- | --- |
+| ExEdit0 | AviUtlのお部屋、AviUtl Package Manager 提供のリポジトリ |
+| ExEdit2 | AviUtlのお部屋、AviUtl2 カタログ提供のリポジトリ |
+| YMM4 / YMM4 Lite | 饅頭遣いのおもちゃ箱、GitHub上のリポジトリ |
+| NeoUtl | Codeberg上のリポジトリ |
+| Freya NLE | GitHub上のリポジトリ |
+| MacUtl | GitHub上のリポジトリ |
+{% </devlab.details> %}

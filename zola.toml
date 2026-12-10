@@ -1,0 +1,82 @@
+#:schema ./themes/devlab-theme/schema/devlab.schema.json
+base_url = "https://zexium.org"
+title = "Zexium"
+description = "「多機能・軽い・使いやすい」を目標とする動画編集ソフト。Madoka Launcher から入手できます。"
+default_language = "ja"
+theme = "devlab-theme"
+compile_sass = true
+build_search_index = false
+generate_feeds = false
+
+[markdown.highlighting]
+light_theme = "github-light-high-contrast"
+dark_theme = "github-dark-high-contrast"
+
+[extra.devlab.brand]
+logo_text = "Zexium"
+footer_text = "Zexium"
+show_logo_mark = true
+logo_mark_path = "/assets/icon.svg"
+
+[extra.devlab.search]
+enabled = false
+
+[extra.devlab.footer]
+note = "Zexium licensed under the GNU Affero General Public License Version 3 or later."
+links = [
+  { name = "GitHub", path = "https://github.com/zexium-org/zexium", icon = "github" },
+  { name = "Zulip", path = "https://taisho-guy.zulipchat.com/join/lz2ljlwmnz2xridgihuprspg/", icon = "zulip" },
+]
+
+[extra.devlab.collections.wiki]
+section = "wiki/_index.md"
+
+# 上部バーの遷移先。
+[extra.devlab.navigation]
+links = [
+  { name = "ホーム", path = "/" },
+  { name = "Zexium", path = "/about/" },
+  { name = "Madoka Launcher", path = "/madoka/" },
+  { name = "Wiki", collection = "wiki" },
+]
+
+[extra.devlab.i18n.translations.ja]
+skip = "本文へ移動"
+main_navigation = "メインナビゲーション"
+mobile_navigation = "モバイルナビゲーション"
+main_mobile_navigation = "メインのモバイルメニュー"
+menu = "メニュー"
+menu_open = "メニューを開く"
+menu_close = "メニューを閉じる"
+menu_back = "メインメニューに戻る"
+announcement = "お知らせ"
+announcement_dismiss = "お知らせを閉じる"
+theme_system = "システム設定のテーマ"
+theme_light = "ライトテーマ"
+theme_dark = "ダークテーマ"
+footer_links = "フッターリンク"
+copy = "コピー"
+copied = "コピー済み"
+copy_failed = "失敗"
+copy_success = "コードをコピーしました。"
+copy_error = "コードをコピーできませんでした。"
+callout_info = "情報"
+callout_warning = "注意"
+not_found = "ページが見つかりません"
+not_found_description = "ページが移動・削除されたか、存在しない可能性があります。"
+not_found_hint = "URL を確認するか、ホームへ戻ってください。"
+go_home = "ホームへ戻る"
+
+[extra.devlab.i18n.translations.ja.downloads]
+download_edition = "{title} をダウンロード"
+downloads = "ダウンロード"
+download = "ダウンロード"
+planned = "予定"
+ready = "公開中"
+development = "開発中"
+demo = "例"
+desktop = "デスクトップ環境"
+arch = "アーキテクチャ"
+version = "バージョン"
+unavailable = "未公開"
+channels = "リリースチャネル"

@@ -1,0 +1,66 @@
+:root,
+:root[data-theme="light"] {
+  --color-accent: #6d28d9;
+  --color-accent-contrast: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent: #c4b5fd;
+    --color-accent-contrast: #1e1b4b;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-accent: #c4b5fd;
+  --color-accent-contrast: #1e1b4b;
+}
+
+#visit-counter {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.madoka-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.madoka-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.madoka-dialog form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.madoka-dialog h2,
+.madoka-dialog p {
+  margin: 0;
+}
+
+.madoka-dialog-actions {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: stretch;
+  text-align: center;
+}
+
+#hero .button-primary {
+  overflow-wrap: anywhere;
+}
+
+.download-platforms a.is-detected {
+  font-weight: 600;
+}
+
+#mac-arch-notice {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
