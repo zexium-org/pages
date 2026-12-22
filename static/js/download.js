@@ -7,10 +7,10 @@
  * 3. GitHub API の最新リリースに存在するアセットで再度差し替える。
  */
 (() => {
-  const REPOSITORY = "TeamNeoUtl/Madoka-Launcher";
+  const REPOSITORY = "zexium-org/madoka";
   const RELEASES_URL = `https://github.com/${REPOSITORY}/releases`;
   const LATEST_API = `https://api.github.com/repos/${REPOSITORY}/releases/latest`;
-  const FALLBACK_VERSION = "v0.5.5";
+  const FALLBACK_VERSION = "v0.6.0";
   const FALLBACK_LABEL = "Windows / macOS / Linux";
 
   /** token: アセット名 `Madoka-launcher-<tag>-<token>.<ext>` に含まれる識別子 */

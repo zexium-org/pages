@@ -1,7 +1,7 @@
 +++
 title = "Madoka Launcher"
 template = "landing.html"
-description = "Zexium / YMM4 / AviUtl 専用の、バージョン・プラグイン・インスタンス管理アプリ"
+description = "YMM4 / AviUtl / NeoUtl / Freya NLE / MacUtl / Zerium / SVVM 専用の、バージョン・プラグイン・インスタンス管理アプリ"
 
 [extra.devlab.home]
 layout = "wide"
@@ -10,8 +10,8 @@ layout = "wide"
 type = "hero"
 id = "hero"
 actions = [
-  { label = "Madoka Launcher 最新版をダウンロード", path = "https://github.com/TeamNeoUtl/Madoka-Launcher/releases" },
-  { label = "GitHub", path = "https://github.com/TeamNeoUtl/Madoka-Launcher" },
+  { label = "Madoka Launcher 最新版をダウンロード", path = "https://github.com/zexium-org/madoka/releases" },
+  { label = "GitHub", path = "https://github.com/zexium-org/madoka" },
 ]
 
 [[extra.devlab.home.blocks]]
@@ -19,11 +19,11 @@ type = "content"
 id = "direct-download"
 body = """
 <p class="download-platforms">或いは直接ダウンロード:
-<a data-platform="macosArm64" href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">macOS (Apple Silicon)</a> /
-<a data-platform="macosX86" href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">macOS (Intel)</a> /
-<a data-platform="windows" href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">Windows</a> /
-<a data-platform="linux" href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">Linux</a> /
-<a href="https://github.com/TeamNeoUtl/Madoka-Launcher/releases">全リリース</a></p>
+<a data-platform="macosArm64" href="https://github.com/zexium-org/madoka/releases">macOS (Apple Silicon)</a> /
+<a data-platform="macosX86" href="https://github.com/zexium-org/madoka/releases">macOS (Intel)</a> /
+<a data-platform="windows" href="https://github.com/zexium-org/madoka/releases">Windows</a> /
+<a data-platform="linux" href="https://github.com/zexium-org/madoka/releases">Linux</a> /
+<a href="https://github.com/zexium-org/madoka/releases">全リリース</a></p>
 <p id="mac-arch-notice" hidden></p>
 """
 
@@ -31,9 +31,9 @@ body = """
 type = "features"
 id = "features"
 title = "概要"
-description = "動画編集ソフト本体及び拡張プラグインのダウンロードと整理を簡単に行えます。広告やトラッキング等は一切ありません。"
+description = "動画編集ソフト本体及び拡張プラグインのダウンロードと整理を簡単に行えます。完全無料・自由・オープンソースで、広告やトラッキング等は一切ありません。Windows、Linux 及び macOS に対応しています。"
 items = [
-  { title = "複数のソフト管理", description = "YMM4やAviUtlなどの複数バージョンをまとめて管理。" },
+  { title = "複数のソフト管理", description = "YMM4、AviUtl、NeoUtl、Freya NLE、MacUtl、Zerium、SVVM の複数バージョンをまとめて管理。" },
   { title = "インスタンス管理", description = "複数の実行環境を一箇所で作成、実行、削除。" },
   { title = "非Windows対応", description = "Windows 以外の環境でも快適に管理ツールを動作。" },
 ]
@@ -54,6 +54,8 @@ id = "details"
 | NeoUtl | 対応 | 対応 | 未対応 |
 | Freya NLE | 対応 | 対応 | 未対応 |
 | MacUtl | 対応 | 対応 | 未対応 |
+| Zerium | 対応 | 対応 | 未対応 |
+| SVVM | 対応 | 対応 | 未対応 |
 
 ## よくある質問
 
@@ -76,7 +78,7 @@ id = "details"
 {% <devlab.details summary="Windows 以外でも AviUtl や YMM4 を動作させられますか"> %}
 Madoka Launcher は現在、Wine 等の互換レイヤーや QEMU 等のエミュレーターによる Windows 以外の OS における Windows 専用のソフトウェアを動作させる機能は搭載しておりません。
 
-NeoUtl は Linux に、Freya NLE は Linux と macOS に、MacUtl は macOS に対応していますから、これらをご活用下さい。
+NeoUtl と SVVM は Linux に、Freya NLE と Zerium は Linux と macOS に、MacUtl は macOS に対応していますから、これらをご活用下さい。macOS では Freya NLE、MacUtl（Apple Silicon 限定）、Zerium（Apple Silicon 限定）を管理できます。
 {% </devlab.details> %}
 
 {% <devlab.details summary="プラグインや本体の更新をどの様に検出しているのですか"> %}
@@ -90,4 +92,6 @@ AviUtl については、既存のプラグインマネージャーと同じリ�
 | NeoUtl | Codeberg上のリポジトリ |
 | Freya NLE | GitHub上のリポジトリ |
 | MacUtl | GitHub上のリポジトリ |
+| Zerium | GitHub上のリポジトリ |
+| SVVM | GitHub上のリポジトリ |
 {% </devlab.details> %}
