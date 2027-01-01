@@ -3,8 +3,11 @@
 /**
  * 閲覧環境に合わせて Madoka Launcher のダウンロードリンクを更新する。
  * 1. 静的 HTML のリンクは全リリースページを指す（JavaScript 無効時の挙動）。
- * 2. OS・アーキテクチャを判定し、既定バージョンの直リンクへ差し替える。
+ * 2. OS・アーキテクチャを判定し、既定バージョンのポータブル形式の直リンクへ差し替える。
+ *    インストーラー形式は既定バージョンに存在しない場合があるため、
+ *    GitHub API で実在を確認できるまで全リリースページを指す。
  * 3. GitHub API の最新リリースに存在するアセットで再度差し替える。
+ *    主ボタンはインストーラー形式を優先し、無ければポータブル形式を使う。
  */
 (() => {
   const REPOSITORY = "zexium-org/madoka";
@@ -13,22 +16,52 @@
   const FALLBACK_VERSION = "v0.7.4";
   const FALLBACK_LABEL = "Windows / macOS / Linux";
 
-  /** token: アセット名 `Madoka-launcher-<tag>-<token>.<ext>` に含まれる識別子 */
+  /**
+   * suffix: アセット名 `Madoka-launcher-<tag>-<suffix>` の末尾。
+   * インストーラー形式の suffix は自己更新の照合トークン
+   * (windows-x86_64 / linux-x86_64 / macos-arm64 / macos-x86_64) を含まない。
+   * 含むと自己更新がポータブル形式でなくそちらを選んでしまう。
+   */
   const PLATFORMS = {
-    macosArm64: { label: "macOS (Apple Silicon)", token: "macos-arm64", ext: "zip" },
-    macosX86: { label: "macOS (Intel)", token: "macos-x86_64", ext: "zip" },
-    windows: { label: "Windows", token: "windows-x86_64", ext: "zip" },
-    linux: { label: "Linux", token: "linux-x86_64", ext: "tar.gz" },
+    macosArm64: {
+      label: "macOS (Apple Silicon)",
+      formats: {
+        installer: { suffix: "macos-apple-silicon.dmg", ext: ".dmg" },
+        portable: { suffix: "macos-arm64.zip", ext: ".zip" },
+      },
+    },
+    macosX86: {
+      label: "macOS (Intel)",
+      formats: {
+        installer: { suffix: "macos-intel.dmg", ext: ".dmg" },
+        portable: { suffix: "macos-x86_64.zip", ext: ".zip" },
+      },
+    },
+    windows: {
+      label: "Windows",
+      formats: {
+        installer: { suffix: "windows-setup.exe", ext: ".exe" },
+        portable: { suffix: "windows-x86_64.zip", ext: ".zip" },
+      },
+    },
+    linux: {
+      label: "Linux",
+      formats: {
+        installer: { suffix: "linux.AppImage", ext: ".AppImage" },
+        portable: { suffix: "linux-x86_64.tar.gz", ext: ".tar.gz" },
+      },
+    },
   };
+  const FORMATS = ["installer", "portable"];
 
   const primary = document.querySelector("#hero .button-primary");
   const notice = document.getElementById("mac-arch-notice");
   if (!primary) return;
 
-  const fallbackUrl = (key, version = FALLBACK_VERSION) => {
-    const { token, ext } = PLATFORMS[key];
-    return `https://github.com/${REPOSITORY}/releases/download/${version}/Madoka-launcher-${version}-${token}.${ext}`;
-  };
+  const assetName = (key, format, version) =>
+    `Madoka-launcher-${version}-${PLATFORMS[key].formats[format].suffix}`;
+  const fallbackUrl = (key, format, version = FALLBACK_VERSION) =>
+    `https://github.com/${REPOSITORY}/releases/download/${version}/${assetName(key, format, version)}`;
 
   const detectMacArch = async () => {
     const hints = navigator.userAgentData;
@@ -69,28 +102,55 @@
     return ua.includes("linux") ? "linux" : null;
   };
 
-  const platformLinks = Object.fromEntries(
+  const formatLinks = Object.fromEntries(
     Object.keys(PLATFORMS).map((key) => [
       key,
-      document.querySelector(`a[data-platform="${key}"]`),
+      Object.fromEntries(
+        FORMATS.map((format) => [
+          format,
+          document.querySelector(
+            `a[data-platform="${key}"][data-format="${format}"]`,
+          ),
+        ]),
+      ),
+    ]),
+  );
+  const platformRows = Object.fromEntries(
+    Object.keys(PLATFORMS).map((key) => [
+      key,
+      document.querySelector(`[data-platform-row="${key}"]`),
     ]),
   );
 
-  const render = ({ detected, version, urls, primaryUrl }) => {
-    for (const [key, link] of Object.entries(platformLinks)) {
-      if (!link) continue;
-      link.href = urls[key];
-      link.classList.toggle("is-detected", key === detected);
+  /**
+   * urls: { [platform]: { installer: string | null, portable: string } }
+   * installer が null の間はその形式が最新リリースに無いものとして扱う。
+   */
+  const render = ({ detected, version, urls }) => {
+    for (const [key, links] of Object.entries(formatLinks)) {
+      for (const format of FORMATS) {
+        const link = links[format];
+        if (!link) continue;
+        link.href = urls[key][format] ?? RELEASES_URL;
+      }
+      platformRows[key]?.classList.toggle("is-detected", key === detected);
     }
     const target = detected ? PLATFORMS[detected].label : FALLBACK_LABEL;
-    primary.href = primaryUrl;
-    primary.textContent = `Madoka Launcher ${version ?? "最新版"} for ${target} をダウンロード`;
+    const preferred = detected
+      ? (urls[detected].installer ?? urls[detected].portable)
+      : RELEASES_URL;
+    const ext = detected
+      ? PLATFORMS[detected].formats[urls[detected].installer ? "installer" : "portable"].ext
+      : "";
+    primary.href = preferred;
+    primary.textContent = `Madoka Launcher ${version ?? "最新版"} for ${target} をダウンロード${ext ? ` (${ext})` : ""}`;
 
     const other = { macosArm64: "macosX86", macosX86: "macosArm64" }[detected];
     if (!notice || !other) return;
+    const format = urls[other].installer ? "installer" : "portable";
     const link = document.createElement("a");
-    link.href = urls[other];
-    link.textContent = `${PLATFORMS[other].label} をダウンロード (.zip)`;
+    link.href = urls[other][format];
+    link.textContent = `${PLATFORMS[other].label} をダウンロード (${PLATFORMS[other].formats[format].ext})`;
     notice.replaceChildren(
       other === "macosX86"
         ? "Intel Mac をお使いの方はこちら: "
@@ -106,9 +166,11 @@
       detected,
       version: null,
       urls: Object.fromEntries(
-        Object.keys(PLATFORMS).map((key) => [key, fallbackUrl(key)]),
+        Object.keys(PLATFORMS).map((key) => [
+          key,
+          { installer: null, portable: fallbackUrl(key, "portable") },
+        ]),
       ),
-      primaryUrl: detected ? fallbackUrl(detected) : RELEASES_URL,
     };
     render(state);
 
@@ -116,21 +178,23 @@
       const response = await fetch(LATEST_API);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const release = await response.json();
-      const assets = release.assets ?? [];
-      const found = {};
-      for (const [key, { token }] of Object.entries(PLATFORMS)) {
-        const asset = assets.find((a) =>
-          a.name.toLowerCase().includes(`-${token}`),
-        );
-        if (asset) found[key] = asset.browser_download_url;
-      }
-      render({
-        detected,
-        version: release.tag_name || FALLBACK_VERSION,
-        urls: { ...state.urls, ...found },
-        primaryUrl:
-          (detected && found[detected]) ?? release.html_url ?? state.primaryUrl,
-      });
+      const version = release.tag_name || FALLBACK_VERSION;
+      const assets = new Map(
+        (release.assets ?? []).map((a) => [a.name, a.browser_download_url]),
+      );
+      const urls = Object.fromEntries(
+        Object.keys(PLATFORMS).map((key) => [
+          key,
+          Object.fromEntries(
+            FORMATS.map((format) => [
+              format,
+              assets.get(assetName(key, format, version)) ??
+                (format === "portable" ? state.urls[key].portable : null),
+            ]),
+          ),
+        ]),
+      );
+      render({ detected, version, urls });
     } catch {
       /* 取得失敗時は直前の描画（既定バージョンの直リンク）を維持する */
     }

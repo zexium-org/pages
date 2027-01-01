@@ -18,12 +18,22 @@ actions = [
 type = "content"
 id = "direct-download"
 body = """
-<p class="download-platforms">或いは直接ダウンロード:
-<a data-platform="macosArm64" href="https://github.com/zexium-org/madoka/releases">macOS (Apple Silicon)</a> /
-<a data-platform="macosX86" href="https://github.com/zexium-org/madoka/releases">macOS (Intel)</a> /
-<a data-platform="windows" href="https://github.com/zexium-org/madoka/releases">Windows</a> /
-<a data-platform="linux" href="https://github.com/zexium-org/madoka/releases">Linux</a> /
-<a href="https://github.com/zexium-org/madoka/releases">全リリース</a></p>
+<div class="download-platforms">
+<p>或いは形式を選んで直接ダウンロード:</p>
+<p data-platform-row="windows">Windows:
+<a data-platform="windows" data-format="installer" href="https://github.com/zexium-org/madoka/releases">インストーラー (.exe)</a> /
+<a data-platform="windows" data-format="portable" href="https://github.com/zexium-org/madoka/releases">ポータブル (.zip)</a></p>
+<p data-platform-row="macosArm64">macOS (Apple Silicon):
+<a data-platform="macosArm64" data-format="installer" href="https://github.com/zexium-org/madoka/releases">インストーラー (.dmg)</a> /
+<a data-platform="macosArm64" data-format="portable" href="https://github.com/zexium-org/madoka/releases">ポータブル (.zip)</a></p>
+<p data-platform-row="macosX86">macOS (Intel):
+<a data-platform="macosX86" data-format="installer" href="https://github.com/zexium-org/madoka/releases">インストーラー (.dmg)</a> /
+<a data-platform="macosX86" data-format="portable" href="https://github.com/zexium-org/madoka/releases">ポータブル (.zip)</a></p>
+<p data-platform-row="linux">Linux:
+<a data-platform="linux" data-format="installer" href="https://github.com/zexium-org/madoka/releases">AppImage</a> /
+<a data-platform="linux" data-format="portable" href="https://github.com/zexium-org/madoka/releases">ポータブル (.tar.gz)</a></p>
+<p><a href="https://github.com/zexium-org/madoka/releases">全リリース</a></p>
+</div>
 <p id="mac-arch-notice" hidden></p>
 """
 
@@ -59,6 +69,12 @@ id = "details"
 | Beutl | 対応 | 対応 | 対応（[Beutl ストア参照](https://beutl.beditor.net/ja/store)。有料パッケージはブラウザでの購入が必要） |
 
 ## よくある質問
+
+{% <devlab.details summary="インストーラー形式とポータブル形式の違い"> %}
+インストーラー形式は Windows が Inno Setup インストーラー (.exe、ユーザー単位)、macOS が .dmg、Linux が AppImage です。ポータブル形式は展開してそのまま実行する .zip / .tar.gz です。
+
+いずれも未署名のため、Windows SmartScreen / macOS Gatekeeper の警告が出る場合があります。AppImage はシステムライブラリを同梱しないため、ホストに `libwebkit2gtk-4.1` と `libgtk-3` が必要で、AppImage 内では自己更新は使えません。
+{% </devlab.details> %}
 
 {% <devlab.details summary="バージョン管理とは"> %}
 動画編集ソフトウェア本体のインストール、更新、削除等を簡単に行えます。
