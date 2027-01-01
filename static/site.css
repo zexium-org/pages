@@ -56,7 +56,11 @@
   overflow-wrap: anywhere;
 }
 
-.download-platforms a.is-detected {
+.download-platforms p {
+  margin: 0.25rem 0;
+}
+
+.download-platforms [data-platform-row].is-detected {
   font-weight: 600;
 }
 
