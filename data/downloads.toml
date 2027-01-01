@@ -3,7 +3,7 @@ id = "zexium"
 tab_label = "Zexium"
 title = "Zexium"
 description = """
-Zexium が主導する動画編集ソフトです。2026年度一杯迄開発を休止しています。
+Zexium が主導する動画編集ソフトです。現在は 0.8 系の開発版で、まだ一般利用には早い段階です。
 
 対応: Windows・macOS・Linux（x86_64 / arm64）
 """
