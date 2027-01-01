@@ -1,7 +1,7 @@
 +++
 title = "Madoka Launcher"
 template = "landing.html"
-description = "YMM4 / AviUtl / NeoUtl / Freya NLE / MacUtl / Zerium / SVVM 専用の、バージョン・プラグイン・インスタンス管理アプリ"
+description = "YMM4 / AviUtl / NeoUtl / Freya NLE / MacUtl / Zerium / SVVM / Beutl 専用の、バージョン・プラグイン・インスタンス管理アプリ"
 
 [extra.devlab.home]
 layout = "wide"
@@ -33,7 +33,7 @@ id = "features"
 title = "概要"
 description = "動画編集ソフト本体及び拡張プラグインのダウンロードと整理を簡単に行えます。完全無料・自由・オープンソースで、広告やトラッキング等は一切ありません。Windows、Linux 及び macOS に対応しています。"
 items = [
-  { title = "複数のソフト管理", description = "YMM4、AviUtl、NeoUtl、Freya NLE、MacUtl、Zerium、SVVM の複数バージョンをまとめて管理。" },
+  { title = "複数のソフト管理", description = "YMM4、AviUtl、NeoUtl、Freya NLE、MacUtl、Zerium、SVVM、Beutl の複数バージョンをまとめて管理。" },
   { title = "インスタンス管理", description = "複数の実行環境を一箇所で作成、実行、削除。" },
   { title = "非Windows対応", description = "Windows 以外の環境でも快適に管理ツールを動作。" },
 ]
@@ -55,7 +55,8 @@ id = "details"
 | Freya NLE | 対応 | 対応 | 未対応 |
 | MacUtl | 対応 | 対応 | 未対応 |
 | Zerium | 対応 | 対応 | 未対応 |
-| SVVM | 対応 | 対応 | 未対応 |
+| SVVM | 対応 | 対応 | 対応（[SVVM catalog-v2参照](https://raw.githubusercontent.com/code-onigiri/SVVM/main/plugins/catalog-v2.json)） |
+| Beutl | 対応 | 対応 | 対応（[Beutl ストア参照](https://beutl.beditor.net/ja/store)。有料パッケージはブラウザでの購入が必要） |
 
 ## よくある質問
 
@@ -78,7 +79,7 @@ id = "details"
 {% <devlab.details summary="Windows 以外でも AviUtl や YMM4 を動作させられますか"> %}
 Madoka Launcher は現在、Wine 等の互換レイヤーや QEMU 等のエミュレーターによる Windows 以外の OS における Windows 専用のソフトウェアを動作させる機能は搭載しておりません。
 
-NeoUtl と SVVM は Linux に、Freya NLE と Zerium は Linux と macOS に、MacUtl は macOS に対応していますから、これらをご活用下さい。macOS では Freya NLE、MacUtl（Apple Silicon 限定）、Zerium（Apple Silicon 限定）を管理できます。
+NeoUtl と SVVM は Linux に、Freya NLE、Zerium、Beutl は Linux と macOS に、MacUtl は macOS に対応していますから、これらをご活用下さい。macOS では Freya NLE、MacUtl（Apple Silicon 限定）、Zerium（Apple Silicon 限定）、Beutl を管理できます。
 {% </devlab.details> %}
 
 {% <devlab.details summary="プラグインや本体の更新をどの様に検出しているのですか"> %}
@@ -93,5 +94,12 @@ AviUtl については、既存のプラグインマネージャーと同じリ�
 | Freya NLE | GitHub上のリポジトリ |
 | MacUtl | GitHub上のリポジトリ |
 | Zerium | GitHub上のリポジトリ |
-| SVVM | GitHub上のリポジトリ |
+| SVVM | GitHub上のリポジトリ、SVVM catalog-v2 |
+| Beutl | GitHub上のリポジトリ、Beutl ストア |
+{% </devlab.details> %}
+
+{% <devlab.details summary="Beutl のインスタンス分離について"> %}
+Beutl はインスタンスごとに `BEUTL_HOME` を分離します。設定・拡張機能・FFmpeg はインスタンス毎に保持されます。
+
+Windows 版は公式インストーラをサイレント実行するため、レジストリのアンインストール項目と `.bep` 関連付けが書き込まれます。有料パッケージの購入は Beutl ストア（ブラウザ）で行って下さい。
 {% </devlab.details> %}

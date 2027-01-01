@@ -19,7 +19,7 @@ title = "特長"
 items = [
   { title = "慣れた操作感", description = "様々なソフトウェアの魅力を抽出した動画編集ソフトウェアです。" },
   { title = "Linux・Windows で動作", description = "macOS も将来的にサポートする予定です。" },
-  { title = "GPU による高速プレビュー", description = "QRhi による、クロスプラットフォームで高速なプレビューを備えます。" },
+  { title = "GPU による高速プレビュー", description = "自製 GPU API「ngpu」（Vulkan / DirectX 12 / Metal）と Slang シェーダによる、クロスプラットフォームで高速なプレビューを備えます。" },
   { title = "オープンソース", description = "AGPL-3.0-or-later で公開。Rust 及び C 向けの SDK で拡張できます。" },
 ]
 
@@ -38,16 +38,16 @@ actions = [
 
 ## インフォメーション
 
-{% <devlab.details summary="新しい GUI クレートを開発しています"> %}
-Zexium はこれまで、様々な GUI を採用し、検証してきました。しかし、どの GUI も Zexium のニーズを満たすことは難しかったので、Zexium の開発を休む傍ら、新しい GUI クレート「contixion」を開発することにしました。仕様や実装の基盤は既に堅牢に固められつつあり、開発を再開する際に、Zexium の GUI 実装を contixion に移植する予定です。現在 contixion は非公開です。
+{% <devlab.details summary="開発を再開し、基盤を刷新しました"> %}
+2026 年末に開発を再開し、NeoUtl 由来のコードベースを Zexium として全面的に整理しました。GUI は自製クレート「contixion」へ、描画は自製 GPU API「ngpu」と合成・エフェクト層「ephekta」へ移行し、プラグイン ABI も Slang ベースへ刷新しています。現在は 0.8 系の開発版で、まだ一般利用には早い段階です。
 {% </devlab.details> %}
 
-{% <devlab.details summary="Madoka Launcher をリリースしました"> %}
-[Madoka Launcher](@/madoka/_index.md) は、Zexium だけでなく、AviUtl（ExEdit 0 / 2）、YMM4、Freya-NLE、MacUtl 等のバージョン、複数インスタンス、プラグインを一箇所で管理できる便利なツールです。AviUtl２カタログ等の既存のリポジトリを参照するため、常に最新のプラグインを簡単にダウンロードすることが可能です。
+{% <devlab.details summary="GUI クレート「contixion」を公開しました"> %}
+Zexium はこれまで様々な GUI を採用し検証してきましたが、どの GUI もニーズを満たすことは難しかったため、新しい GUI クレート「[contixion](https://github.com/zexium-org/contixion)」を開発し、公開しました。Zexium 本体と [Madoka Launcher](@/madoka/_index.md) の両方で採用しています。
 {% </devlab.details> %}
 
-{% <devlab.details summary="大学受験の為に Zexium の開発を休止しています"> %}
-2027 年度に開発を再開する予定です。
+{% <devlab.details summary="Madoka Launcher が Beutl に対応しました"> %}
+[Madoka Launcher](@/madoka/_index.md) は、Zexium だけでなく、AviUtl（ExEdit 0 / 2）、YMM4、Freya NLE、MacUtl、Zerium、SVVM、Beutl のバージョン、複数インスタンス、プラグインを一箇所で管理できる便利なツールです。Beutl ストアや AviUtl2 カタログ等の既存のリポジトリを参照するため、常に最新のプラグインを簡単にダウンロードすることが可能です。
 {% </devlab.details> %}
 
 {% <devlab.details summary="Zulip コミュニティを開設しました"> %}
@@ -55,28 +55,6 @@ Zexium はこれまで、様々な GUI を採用し、検証してきました�
 開発状況の確認、質問、バグ報告、機能への提案などを、Zexium の開発者やユーザーと交流しながら行えます。[こちらから参加する](https://taisho-guy.zulipchat.com/join/lz2ljlwmnz2xridgihuprspg/)ことができます。
 
 ブラウザからのご参加は勿論、デスクトップ・モバイル向けの [Zulip アプリ](https://zulip.com/apps/)もご利用頂けます。
-{% </devlab.details> %}
-
-{% <devlab.details summary="Zexium 0.8 を公開しました"> %}
-0.8 では、
-
-- カーブエディタのリファクタリング
-- GUI の余白の整理
-- マルチウィンドウの挙動を安定化
-- SDK の整備
-- リポジトリの移管・分割
-- コード品質の向上
-- 様々なロジックバグの修正
-- プレビュー・カメラの拡張（実験的）
-
-等が新たに実装されました。現在、0.9 に向け、
-
-- パッケージ管理機能
-- 様々なオブジェクト・エフェクトの修正・拡充
-- プラグインリポジトリ・署名検証機構
-- プレビュー・カメラの安定化
-
-等に取り組んでおります。今後共、Zexium にご期待下さい。[TODO.md](https://github.com/zexium-org/zexium/blob/main/TODO.md) では今後のロードマップを、[コミット履歴](https://github.com/zexium-org/zexium/commits/main)ではソースコードの更新を追跡頂けます。
 {% </devlab.details> %}
 
 ## 最近のコミット
@@ -90,32 +68,15 @@ Zexium はこれまで、様々な GUI を採用し、検証してきました�
 
 ## ビルド手順
 
-### Zexium
-
-最新の Zexium（`main` ブランチ）は C++ で実装されています。
+Zexium は Rust で実装されています（FFmpeg 連携部のみ C++23）。詳細な環境構築は [CONTRIBUTING.md](https://github.com/zexium-org/zexium/blob/main/CONTRIBUTING.md) を参照して下さい。
 
 ```sh
-git clone "https://github.com/zexium-org/zexium.git"
+git clone --recursive "https://github.com/zexium-org/zexium.git"
 cd zexium
-git switch main
-just prepare
-just run
-```
-
-実行可能ファイルは `target/release` 以下に生成されます。
-
-### NeoUtl
-
-Zexium の源流となる旧プロジェクトです。
-
-```sh
-git clone "https://github.com/zexium-org/zexium.git"
-cd zexium
-git switch neoutl
 cargo xtask build --release
 ```
 
-実行可能ファイルは `build` 以下に生成されます。
+実行可能ファイルは `target/release` 以下に生成されます。開発時の実行は `cargo xtask run`、検査は `just verify` です。
 
 ## 採用技術
 
@@ -123,13 +84,13 @@ Zexium は、以下の素晴らしいオープンソースプロジェクトと�
 
 | 名称 | 概要 | ライセンス |
 | --- | --- | --- |
-| [Rust](https://www.rust-lang.org/) | 安全性と高パフォーマンスを両立した、現行プロジェクトのメイン実装言語です。 | — |
-| [egui](https://www.egui.rs/) | UI/UX の構築に採用されている、ネイティブかつ軽量な GUI ツールキットです。 | GPLv3 / Commercial |
-| [wgpu](https://wgpu.rs/) | GPU を最大限に引き出し、クロスプラットフォームで高速なプレビューを支えるグラフィックス API です。 | MIT / Apache-2.0 |
+| [Rust](https://www.rust-lang.org/) | 安全性と高パフォーマンスを両立した、メイン実装言語です。 | — |
+| [contixion](https://github.com/zexium-org/contixion) | 自製 GUI クレートです。Spectrum デザインシステム準拠のコンポーネントと TCA アーキテクチャを備えます。 | MPL-2.0 |
+| [ngpu](https://github.com/zexium-org/ngpu) | 自製 GPU API です。Slang ネイティブの bindless 設計で、Vulkan / DirectX 12 / Metal に対応します。 | MPL-2.0 |
+| [ephekta](https://github.com/zexium-org/ephekta) | Zexium と ngpu の間の描画・合成・エフェクト層です。 | MPL-2.0 |
 | [Slang](https://shader-slang.org/) | エフェクト等のシェーダ記述に採用されている、Khronos が管理するシェーディング言語・コンパイラです。 | MIT |
 | [Shipyard](https://github.com/leudz/shipyard) | データの効率的な管理と高速な処理を支える、Entity Component System (ECS) クレートです。 | MIT / Apache-2.0 |
 | [Tokio](https://tokio.rs/) | マルチスレッド環境での非同期処理やイベント駆動制御を司る基盤です。 | MIT |
-| [symphonia](https://github.com/pdeljanov/Symphonia) | 純 Rust 実装の音声デコードを担い、gpu-video を補完します。 | MPL-2.0 |
 | [FFmpeg](https://ffmpeg.org/) | 動画や音声のデコード、エンコードを司ります。 | GPLv3+ |
 
 ## 使用上の注意

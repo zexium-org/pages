@@ -20,8 +20,8 @@ title = "Zexium を選ぶ理由"
 items = [
   { title = "直感的で身に染みた操作感", description = "既存の動画編集ソフトウェアの良い部分を吸収した汎用動画編集ソフトです。", path = "@/about/_index.md" },
   { title = "Linux・Windows で動作", description = "macOS も将来的にサポートする予定です。", path = "@/about/_index.md" },
-  { title = "GPU による高速プレビュー", description = "QRhi によるクロスプラットフォームで高速なプレビューを備えます。", path = "@/about/_index.md" },
-  { title = "オープンソース", description = "AGPL-3.0-or-later で公開。Rust及び C 向けの SDK で拡張できます。", path = "https://github.com/zexium-org/zexium" },
+  { title = "GPU による高速プレビュー", description = "自製 GPU API「ngpu」と Slang シェーダによる、クロスプラットフォームで高速なプレビューを備えます。", path = "@/about/_index.md" },
+  { title = "オープンソース", description = "AGPL-3.0-or-later で公開。Rust 及び C 向けの SDK と Slang シェーダで拡張できます。", path = "https://github.com/zexium-org/zexium" },
 ]
 
 [[extra.devlab.home.blocks]]
@@ -29,7 +29,7 @@ type = "features"
 id = "why-madoka"
 title = "Madoka Launcher を選ぶ理由"
 items = [
-  { title = "一箇所で管理", description = "複数の動画編集ソフトのバージョン、複数インスタンス、プラグインをまとめて管理します。AviUtl や YMM4 も一緒に管理できます。", path = "@/madoka/_index.md" },
+  { title = "一箇所で管理", description = "複数の動画編集ソフトのバージョン、複数インスタンス、プラグインをまとめて管理します。AviUtl、YMM4、Beutl も一緒に管理できます。", path = "@/madoka/_index.md" },
   { title = "常に最新のプラグイン", description = "既存のプラグインリポジトリを参照し、独自のデータベースを持たないため、最新への追従が容易です。", path = "@/madoka/_index.md" },
   { title = "Windows 以外にも対応", description = "Windows 以外の環境でも快適に管理ツールが動作します。", path = "@/madoka/_index.md" },
   { title = "広告・トラッキングなし", description = "広告やトラッキング等は一切ありません。有志による非営利チームが開発しています。", path = "@/madoka/_index.md" },
